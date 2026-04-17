@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "nombre_completo": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "cliente", "vendedor"] },
+        "telefono": { "type": "string" },
+        "direccion": { "type": "string" },
+        "estado": { "type": "boolean" },
+        "fecha_creacion": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nombre_completo", "email", "role"]
+    },
+    "Local": {
+      "title": "Local",
+      "description": "Event venue information",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string" },
+        "direccion": { "type": "string" },
+        "distrito": { "type": "string" },
+        "area_m2": { "type": "number" },
+        "capacidad_maxima": { "type": "number" },
+        "altura_techo_m": { "type": "number" },
+        "precio_base": { "type": "number" },
+        "descripcion": { "type": "string" },
+        "caracteristicas": { "type": "array", "items": { "type": "string" } },
+        "email_contacto": { "type": "string", "format": "email" },
+        "web": { "type": "string" },
+        "imagen_url": { "type": "string" },
+        "estado": { "type": "boolean" }
+      },
+      "required": ["nombre", "direccion", "precio_base"]
+    },
+    "Paquete": {
+      "title": "Paquete",
+      "description": "Event package details",
+      "type": "object",
+      "properties": {
+        "id_local": { "type": "string" },
+        "id_evento": { "type": "string" },
+        "nombre_paquete": { "type": "string" },
+        "precio_50_pp": { "type": "number" },
+        "precio_100_pp": { "type": "number" },
+        "precio_150_pp": { "type": "number" },
+        "precio_200_pp": { "type": "number" },
+        "precio_300_pp": { "type": "number" },
+        "precio_adicional_persona": { "type": "number" },
+        "servicios_incluidos": { "type": "string" },
+        "duracion_horas": { "type": "number" },
+        "pdf_proforma": { "type": "string" }
+      },
+      "required": ["id_local", "nombre_paquete"]
+    },
+    "Reserva": {
+      "title": "Reserva",
+      "description": "Venue reservation",
+      "type": "object",
+      "properties": {
+        "id_usuario": { "type": "string" },
+        "id_local": { "type": "string" },
+        "id_paquete": { "type": "string" },
+        "fecha_evento": { "type": "string", "format": "date" },
+        "hora_inicio": { "type": "string" },
+        "hora_fin": { "type": "string" },
+        "cantidad_invitados": { "type": "number" },
+        "estado": { "type": "string", "enum": ["PENDIENTE", "CONFIRMADA", "CANCELADA", "COMPLETADA"] },
+        "total_pagar": { "type": "number" },
+        "adelanto": { "type": "number" },
+        "observaciones": { "type": "string" }
+      },
+      "required": ["id_usuario", "id_local", "fecha_evento", "cantidad_invitados"]
+    },
+    "Cotizacion": {
+      "title": "Cotizacion",
+      "description": "Event quote request",
+      "type": "object",
+      "properties": {
+        "uid_usuario": { "type": "string" },
+        "nombre_cliente": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "telefono": { "type": "string" },
+        "dni": { "type": "string" },
+        "tipo_evento": { "type": "string" },
+        "id_local": { "type": "string" },
+        "fecha_evento": { "type": "string", "format": "date" },
+        "cantidad_invitados": { "type": "number" },
+        "servicios_adicionales": { "type": "array", "items": { "type": "string" } },
+        "precio_total": { "type": "number" },
+        "mensaje": { "type": "string" },
+        "horario_evento": { "type": "string", "enum": ["día", "noche"] },
+        "garantia_pagada": { "type": "boolean" },
+        "leido": { "type": "boolean" },
+        "estado": { "type": "string", "enum": ["PENDIENTE", "RECIBIDO", "ATENDIDO", "ACEPTADO", "RECHAZADO"] },
+        "fecha_creacion": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nombre_cliente", "email", "telefono", "dni", "tipo_evento", "id_local", "fecha_evento", "cantidad_invitados", "precio_total"]
+    },
+    "Contacto": {
+      "title": "Contacto",
+      "description": "Contact message",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "telefono": { "type": "string" },
+        "asunto": { "type": "string" },
+        "mensaje": { "type": "string" },
+        "estado": { "type": "string", "enum": ["PENDIENTE", "LEIDO", "RESPONDIDO"] }
+      },
+      "required": ["nombre", "email", "mensaje"]
+    },
+    "Configuracion": {
+      "title": "Configuracion",
+      "description": "System configuration and CMS data",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array" },
+        "data": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "User profiles" },
+    "locales": { "schema": "Local", "description": "Event venues" },
+    "paquetes": { "schema": "Paquete", "description": "Event packages" },
+    "reservas": { "schema": "Reserva", "description": "Venue reservations" },
+    "cotizaciones": { "schema": "Cotizacion", "description": "Quote requests" },
+    "contacto": { "schema": "Contacto", "description": "Contact messages" },
+    "configuracion": { "schema": "Configuracion", "description": "CMS and system settings" }
+  }
+}

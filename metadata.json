@@ -1,0 +1,7 @@
+{
+  "name": "Salones de Eventos SARAVIA",
+  "description": "Sistema web de reservas y cotizaciones para salones de eventos en Lima Sur.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
